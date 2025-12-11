@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  metabase:
+    image: metabase/metabase:latest
+    container_name: metabase
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      MB_DB_FILE: /metabase-data/metabase.db
+    volumes:
+      - ./infra/metabase-data:/metabase-data

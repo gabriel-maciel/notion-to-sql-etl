@@ -5,6 +5,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;
 
+import java.util.Objects;
+
 @Configuration
 public class WebClientConfig {
 
@@ -15,9 +17,9 @@ public class WebClientConfig {
             @Value("${notion.api.version}") String apiVersion
     ) {
         return WebClient.builder()
-                .baseUrl(baseUrl)
-                .defaultHeader("Authorization", "Bearer " + apiKey)
-                .defaultHeader("Notion-Version", apiVersion)
+                .baseUrl(Objects.requireNonNull(baseUrl, "notion.api.url must not be null"))
+                .defaultHeader("Authorization", "Bearer " + Objects.requireNonNull(apiKey, "notion.api.key must not be null"))
+                .defaultHeader("Notion-Version", Objects.requireNonNull(apiVersion, "notion.api.version must not be null"))
                 .build();
     }
 }

@@ -21,8 +21,15 @@ public class NotionRequestFactory {
     }
 
     public Map<String, Object> defaultBody() {
+        return defaultBody(null);
+    }
+
+    public Map<String, Object> defaultBody(String startCursor) {
         Map<String, Object> body = new HashMap<>();
         body.put("page_size", 100);
+        if (startCursor != null) {
+            body.put("start_cursor", startCursor);
+        }
         return body;
     }
 }
