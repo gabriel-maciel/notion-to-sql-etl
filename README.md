@@ -1,24 +1,24 @@
 # Notion to SQL ETL
 
-ETL en Java / Spring Boot para sincronizar datos de entrenamiento desde una database de Notion hacia una base SQL
-(PostgreSQL por defecto). Pensado para luego consumir esta data desde dashboards (Metabase, Grafana, etc.) o
-aplicaciones propias.
+ETL in Java / Spring Boot to synchronize workout data from a Notion database to an SQL database
+(PostgreSQL by default). Designed to later consume this data from dashboards (Metabase, Grafana, etc.) or
+custom applications.
 
 ## Stack
 
-- Java 17
-- Spring Boot 3
+- Java 21
+- Spring Boot 3.5
 - Spring Web / WebFlux
 - Spring Data JPA
 - Flyway
-- PostgreSQL (puede adaptarse a otros motores SQL)
+- PostgreSQL (can be adapted to other SQL engines)
 - Notion API
 
-## Configuración rápida
+## Quick Setup
 
-1. Crear base de datos SQL (PostgreSQL):
-   - Crear schema vacío.
-   - Configurar las variables de entorno:
+1. Create SQL database (PostgreSQL):
+   - Create empty schema.
+   - Configure environment variables:
 
    ```bash
    export JDBC_URL="jdbc:postgresql://localhost:5432/fitness"
@@ -26,40 +26,40 @@ aplicaciones propias.
    export DB_PASSWORD="fitness"
    ```
 
-2. Crear integración de Notion y una database para tus entrenamientos.
-   Propiedades recomendadas:
+2. Create Notion integration and a database for your workouts.
+   Recommended properties:
 
-   | Propiedad  | Tipo   | Descripción                         |
+   | Property  | Type   | Description                         |
    |-----------|--------|-------------------------------------|
-   | Fecha     | Date   | Fecha del entrenamiento             |
-   | Día       | Select | Tipo de día (lunes_fb, jueves_torso, etc.) |
-   | Ejercicio | Title  | Nombre del ejercicio                |
-   | Serie     | Number | N° de serie (1, 2, 3...)            |
-   | Peso      | Number | Peso usado (kg)                     |
-   | Reps      | Number | Repeticiones                        |
-   | RPE       | Number | Intensidad percibida (1–10)         |
-   | Notas     | Text   | Comentarios opcionales              |
+   | Date      | Date   | Workout date                        |
+   | Day       | Select | Day type (monday_fb, thursday_torso, etc.) |
+   | Exercise  | Title  | Exercise name                       |
+   | Set       | Number | Set number (1, 2, 3...)             |
+   | Weight    | Number | Weight used (kg)                    |
+   | Reps      | Number | Repetitions                         |
+   | RPE       | Number | Perceived intensity (1–10)          |
+   | Notes     | Text   | Optional comments                   |
 
-   Variables de entorno para Notion:
+   Environment variables for Notion:
 
    ```bash
    export NOTION_API_KEY="secret_xxx"
    export NOTION_DATABASE_ID="xxxxxxxxxxxxxxxxxxxx"
    ```
 
-3. Ejecutar migraciones Flyway y levantar la app:
+3. Run Flyway migrations and start the app:
 
    ```bash
    mvn clean package
    java -jar target/notion-to-sql-etl-0.1.0-SNAPSHOT.jar
    ```
 
-   Flyway creará la tabla `workout_set` automáticamente.
+   Flyway will create the `workout_set` table automatically.
 
-## Uso
+## Usage
 
-- ETL automático por scheduler (cron configurable mediante `etl.cron` en `application.properties`).
-- ETL manual vía endpoint REST:
+- Automatic ETL via scheduler (configurable cron through `etl.cron` in `application.properties`).
+- Manual ETL via REST endpoint:
 
   ```bash
   curl -X POST http://localhost:8080/api/etl/run
@@ -67,6 +67,6 @@ aplicaciones propias.
 
 ## TODOs
 
-- Implementar mapeo real de la respuesta cruda de Notion API hacia `NotionPageDto`.
-- Añadir tests de unidad para `WorkoutSetService` y el pipeline ETL.
-- Añadir Dockerfile / docker-compose para despliegues sencillos.
+- Implement real mapping from raw Notion API response to `NotionPageDto`.
+- Add unit tests for `WorkoutSetService` and ETL pipeline.
+- Add Dockerfile / docker-compose for simple deployments.
